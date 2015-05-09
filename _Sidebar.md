@@ -3,4 +3,6 @@
 ** [Mac/Linux](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Jenkins-on-Google-Cloud#maclinux)
 ** [Mac/Linux](#maclinux)
 ** [Windows](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Jenkins-on-Google-Cloud#windows)
+** [Windows](/Setup-Jenkins-on-Google-Cloud#windows)
+** [Windows](Setup-Jenkins-on-Google-Cloud#windows)
 ** [Windows](#windows)
