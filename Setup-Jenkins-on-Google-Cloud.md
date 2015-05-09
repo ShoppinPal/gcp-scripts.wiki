@@ -5,7 +5,7 @@
 `curl https://sdk.cloud.google.com | bash`
 2. Restart your shell or Terminal
 
-## Windows:
+## Windows
 1. Download the SDK
 2. Launch the downloaded GoogleCloudSDKInstaller.exe installer and follow the prompts
 3. When the installation finishes, open a command prompt (cmd.exe) or the Google Cloud SDK Shell from Desktop or Start Menu
