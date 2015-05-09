@@ -18,7 +18,13 @@
 	image:	ubuntu-1404-trusty-v20150316
 	network: jenkins
     ```
-2. @faisalrabbani - please add a sample command that folks can copy/edit/paste
+1. Set up the following environment variables for your terminal:
+
+    ```
+    export YOUR_PROJECT_ID=<fill it in>
+    export YOUR_ZONE=<fill it in>
+    ```
+1. @faisalrabbani - please add a sample command that folks can copy/edit/paste
 
     ```
     gcloud ...
