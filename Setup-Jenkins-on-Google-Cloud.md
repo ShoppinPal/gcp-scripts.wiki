@@ -24,17 +24,6 @@
     export YOUR_PROJECT_ID=<fill it in>
     export YOUR_ZONE=<fill it in>
     ```
-1. @faisalrabbani - please add a sample command that folks can copy/edit/paste
-
-    ```
-    gcloud ...
-    ```
-
-# Connect to your VM instance
-
-1. In your local terminal run `gcloud auth login` which will kick off your browser and take you through an interactive login process
-2. Set your default project, and then all your commands will run in context of that project, moving forward: `gcloud config set project $YOUR_PROJECT_ID`
-3. Use `ssh` to connect directly with the VM instance you created earlier: `gcloud compute ssh jenkins --zone $YOUR_ZONE`
   1. To see a list of all available zones:
 
     ```
@@ -51,3 +40,101 @@ us-central1-b  us-central1  UP
 us-central1-c  us-central1  UP
 us-central1-f  us-central1  UP
 ```
+1. @faisalrabbani - TODO: please add a sample command that folks can copy/edit/paste
+
+    ```
+    gcloud ...
+    ```
+
+# Connect to your VM instance
+
+1. In your local terminal run `gcloud auth login` which will kick off your browser and take you through an interactive login process
+2. Set your default project, and then all your commands will run in context of that project, moving forward: `gcloud config set project $YOUR_PROJECT_ID`
+3. Use `ssh` to connect directly with the VM instance you created earlier: `gcloud compute ssh jenkins --zone $YOUR_ZONE`
+
+## Install Basic Packages
+1. On bare metal we will need some basic packages to start us off:
+
+    ```
+    sudo apt-get install curl 
+    sudo apt-get install git
+    ```
+
+## Setup Jenkins
+
+1. Install
+
+    ```
+wget -q -O - http://pkg.jenkins-ci.org/debian/jenkins-ci.org.key | sudo apt-key add -
+sudo sh -c 'echo deb http://pkg.jenkins-ci.org/debian binary/ > /etc/apt/sources.list.d/jenkins.list'
+sudo apt-get update
+sudo apt-get install jenkins
+    ```
+2. Change Port: run `vim /etc/default/jenkins` and edit the file as follows:
+
+    ```
+    # port for HTTP connector (default 8080; disable with -1)
+    HTTP_PORT=9090
+    ````
+3. Start Jenkins: run `sudo /etc/init.d/jenkins start`
+4. Setting Security
+  1. Go to the `Configure Global Security` screen (http://server/jenkins/configureSecurity/) and choose `enable security`. An alternate URL to try is http://server:8080/configureSecurity
+  1. Select "Jenkins's own user database" as the security realm. 
+  1. Place a check mark next to "Allow users to sign up"
+  1. Select "Matrix-based security" as the authorization
+  1. Give anonymous user the read access or uncheck all. 
+  1. In the text box below the table, type in your user name (you'd be creating this later) and click "add"
+  1. Give yourself a full access by checking the entire row for your user name
+  1. Scroll all the way to the bottom, click "save"
+  1. The configuration should look like the picture below:
+    1. @faisalrabbani - TODO: add the image here
+  1. At this point you will be take back to the top page, and Jenkins is successfully secured.
+5. Restart Jenkins: run `service jenkins restart or  /etc/init.d/jenkins start`
+6. Now you need to create an user for yourself
+  1. click `login` at the top right portion of the page
+  1. Choose `create an account`
+  1. Use the username you've used in the above step and fill in the rest
+7. If everything works smoothly, you are now logged on as yourself with full permissions.
+
+## Jenkins Plugins
+1. Install a plugin so that we can publish Over SSH
+  1. Find Plugin Publish over SSH and install it without restarting jenkins. ex: https://<jenkins-server>/pluginManager/available
+2. Configuring SSH Servers
+  1. `Jenkins > Configure System` ex: https://<jenkins-server>.shoppinpal.com/configure 
+  1. In `Publish Over SSH` add `SSH Server`
+  1. Select server Name
+  1. Hostname, IP, Domain
+  1. User who will be running shell script
+  1. Leave remote directory blank we use it if are to move artifacts automatically. 
+  1. In advanced setting check `Use password authentication, or use a different key` and give user password or key.
+  1. Test Connection
+  1. @faisalrabbani - TODO: add the image here
+
+# Setup NodeJS
+1. Install PPA
+  1. First, you need to install the PPA in order to get access to its contents: `curl -sL https://deb.nodesource.com/setup | sudo bash -`
+2. Install NodeJS: `sudo apt-get install nodejs`
+3. Install build-essential: `sudo apt-get install build-essential`
+4.  Confirm Installation
+
+    ```
+    # Confirm node and npm installations
+    node -v
+    npm -v
+    ```
+5. Install `forever` module: `npm install forever -g`
+
+# Setup Ruby 
+1. Update packages: `sudo apt-get update`
+2. Install RVM: `\curl -L https://get.rvm.io | bash -s stable`
+3. Add GPG signature:
+
+    ```
+    sudo gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
+    \curl -L https://get.rvm.io | bash -s stable
+    source /etc/profile.d/rvm.sh
+    rvm requirements
+   ```
+   @faisalrabbani - TODO: please review if the code block above is accurate
+4. Install Ruby: `rvm install ruby`
+5. Set Default: `rvm use ruby --default`
