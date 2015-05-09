@@ -18,3 +18,4 @@
 	image:	ubuntu-1404-trusty-v20150316
 	network: jenkins
     ```
+2. @faisalrabbani - please add a sample command that folks can copy/edit/paste
