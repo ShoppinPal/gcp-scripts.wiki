@@ -189,6 +189,7 @@ node_modules/grunt-cli/bin/grunt deploy:staging
 1. Add `Post-build Actions` as `Send build artifacts over ssh`
 1. Select the ssh server where your application should be deployed
 1. Provide the following `Exec Commands` and leave rest of the fields empty:
+
     ```
 rm -r /apps/warehouse
 cp -r /var/lib/jenkins/workspace/warehouse /apps
