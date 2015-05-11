@@ -79,17 +79,17 @@ sudo apt-get install jenkins
 3. Start Jenkins: run `sudo /etc/init.d/jenkins start`
 4. Setting Security
   1. Go to the `Configure Global Security` screen (http://server/jenkins/configureSecurity/) and choose `enable security`. An alternate URL to try is http://server:8080/configureSecurity
-  1. Select "Jenkins's own user database" as the security realm. 
-  1. Place a check mark next to "Allow users to sign up"
-  1. Select "Matrix-based security" as the authorization
+  1. Select `Jenkins's own user database` as the security realm. 
+  1. Place a check mark next to `Allow users to sign up`
+  1. Select `Matrix-based security` as the authorization
   1. Give anonymous user the read access or uncheck all. 
   1. In the text box below the table, type in your user name (you'd be creating this later) and click "add"
   1. Give yourself a full access by checking the entire row for your user name
-  1. Scroll all the way to the bottom, click "save"
+  1. Scroll all the way to the bottom, click `save`
   1. The configuration should look like the picture below:
     1. @faisalrabbani - TODO: add the image here
   1. At this point you will be take back to the top page, and Jenkins is successfully secured.
-5. Restart Jenkins: run `service jenkins restart or  /etc/init.d/jenkins start`
+5. Restart Jenkins: run `service jenkins restart` or `/etc/init.d/jenkins start`
 6. Now you need to create an user for yourself
   1. click `login` at the top right portion of the page
   1. Choose `create an account`
@@ -100,20 +100,23 @@ sudo apt-get install jenkins
 1. Install a plugin so that we can publish Over SSH
   1. Find Plugin Publish over SSH and install it without restarting jenkins. ex: https://<jenkins-server>/pluginManager/available
 2. Configuring SSH Servers
-  1. `Jenkins > Configure System` ex: https://<jenkins-server>.shoppinpal.com/configure 
+  1. `Jenkins > Configure System` ex: `https://<jenkins-server>.shoppinpal.com/configure`
   1. In `Publish Over SSH` add `SSH Server`
   1. Select server Name
   1. Hostname, IP, Domain
   1. User who will be running shell script
+    1. @faisalrabbani - TODO: provide suggestions here on why it makes sense to run as `root` or someone else
   1. Leave remote directory blank we use it if are to move artifacts automatically. 
   1. In advanced setting check `Use password authentication, or use a different key` and give user password or key.
   1. Test Connection
-  1. @faisalrabbani - TODO: add the image here
+  1. @faisalrabbani - TODO: add the image here - please make sure that any sensitive info is not displayed or is blurred out
 
 # Setup NodeJS
 1. Install PPA
-  1. First, you need to install the PPA in order to get access to its contents: `curl -sL https://deb.nodesource.com/setup | sudo bash -`
-2. Install NodeJS: `sudo apt-get install nodejs`
+  1. You need to install the PPA in order to get access to its contents:
+    * `curl -sL https://deb.nodesource.com/setup | sudo bash -`
+2. Install NodeJS:
+  * `sudo apt-get install nodejs`
 3. Install build-essential: `sudo apt-get install build-essential`
 4.  Confirm Installation
 
@@ -122,11 +125,14 @@ sudo apt-get install jenkins
     node -v
     npm -v
     ```
-5. Install `forever` module: `npm install forever -g`
+5. Install `forever` module:
+  * `npm install forever -g`
 
 # Setup Ruby 
-1. Update packages: `sudo apt-get update`
-2. Install RVM: `\curl -L https://get.rvm.io | bash -s stable`
+1. Update packages:
+  * `sudo apt-get update`
+2. Install RVM:
+  * `\curl -L https://get.rvm.io | bash -s stable`
 3. Add GPG signature:
 
     ```
@@ -135,6 +141,64 @@ sudo apt-get install jenkins
     source /etc/profile.d/rvm.sh
     rvm requirements
    ```
-   @faisalrabbani - TODO: please review if the code block above is accurate
-4. Install Ruby: `rvm install ruby`
-5. Set Default: `rvm use ruby --default`
+   @faisalrabbani - TODO: please review if the code block above is accurate, the syntax seems a bit off to me, but that's just a gut feeling
+4. Install Ruby:
+  * `rvm install ruby`
+5. Set Default:
+  * `rvm use ruby --default`
+
+# Configure a build
+
+## Create Jenkins Job
+
+1. Create a new job. The link to get started looks something like: `https://<jenkins-server>/view/All/newJob`
+1. Type: `free style`
+1. Check `This build is parameterized`
+  1. Add `String Parameter`
+  2. Name: `VM_EXTERNAL_IP`
+  3. Default Value: `<jenkins-server>`
+    * ex: `jenkins-staging.shoppinpal.com`
+1. In `Source Code Management` choose `Git`
+  1. Repository URL: `https://github.com/ShoppinPal/warehouse`
+  2. Branch: `develop`
+  3. Repository Browser select `AUTO`
+1. In `Build Triggers` check `Build when a change is pushed to GitHub`
+1. In `Build` Add Build Step `Execute Shell` and give following commands as build steps
+
+    ```
+# sanity check VM_EXTERNAL_IP by spitting it out in the logs 
+echo $VM_EXTERNAL_IP
+
+# add a configuration file which should never be checked in to source
+# rather it should be controlled by the build process, like we do here
+echo '{ "restApiRoot": "/api", "host": "0.0.0.0", "port": 3000, "aclErrorStatus": 403, "remoting": { "json": { "limit": "50mb" } }, "site": { "baseUrl":"https://'"${VM_EXTERNAL_IP}"':3000", "proxyUrl": "" }, "logging": { "console": true, "file": false }, "prestashop":{ "apiKey":"" }, "vend":{ "auth_endpoint":"https://secure.vendhq.com/connect", "token_service":".vendhq.com/api/1.0/token", "client_id":"<secret>", "client_secret":"<secret>" }, "ironWorkersUrl":"https://worker-aws-us-east-1.iron.io:443/2/projects/<secret>/tasks/webhook", "ironWorkersOauthToken":"<secret>", "stockOrderWorker":"<secret>" }' > server/config.staging.json
+
+# sanity check configuration by spitting it out in the logs
+cat server/config.staging.json
+
+# install dependencies
+npm install
+npm install grunt-cli
+npm install bower
+node_modules/bower/bin/bower install
+
+# use the "grunt" tool to perform a build that prepares the bits,
+# that may be deployed to a "staging" environment
+node_modules/grunt-cli/bin/grunt deploy:staging
+    ```
+1. Add `Post-build Actions` as `Send build artifacts over ssh`
+1. Select the ssh server where your application should be deployed
+1. Provide the following `Exec Commands` and leave rest of the fields empty:
+    ```
+rm -r /apps/warehouse
+cp -r /var/lib/jenkins/workspace/warehouse /apps
+cp /data/seed.json /apps/warehouse/server/boot/
+chown -R jenkins:jenkins /apps/
+if forever list | grep '/apps/warehouse/server/server.js' ; then
+    forever stop /apps/warehouse/server/server.js
+fi
+DEBUG=shoppinpal:*,boot:create-model-instances,boot:create-role-resolver,common:models:* forever start /apps/warehouse/server/server.js
+    ```
+1. Save Job
+1. @faisalrabbani - TODO: Is there a way to save the super long `echo` string as an environment variable and then spit it out like so: `echo -e $STAGING_CONFIG` in the build?
+1. @faisalrabbani - TODO: Is there some way to setup variable in Jenkins so that only the admin you created them can see the values but other jenkins users can still use them in their builds?
