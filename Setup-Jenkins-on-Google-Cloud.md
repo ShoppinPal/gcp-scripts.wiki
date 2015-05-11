@@ -128,7 +128,7 @@ sudo apt-get install jenkins
 5. Install `forever` module:
   * `npm install forever -g`
 
-# Setup Ruby 
+# Setup Ruby
 1. Update packages:
   * `sudo apt-get update`
 2. Install RVM:
