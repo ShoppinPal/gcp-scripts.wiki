@@ -1,3 +1,4 @@
+* [Setup Nginx on Google Cloud](Setup Nginx on Google Cloud)
 * [Setup Jenkins on Google Cloud](Setup-Jenkins-on-Google-Cloud)
   * [Install the gcloud command line tool](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Jenkins-on-Google-Cloud)
     * [Mac/Linux](Setup-Jenkins-on-Google-Cloud#maclinux)
@@ -12,4 +13,3 @@
   * [Configure a build](Setup-Jenkins-on-Google-Cloud#configure-a-build)
     * [Create Jenkins Job](Setup-Jenkins-on-Google-Cloud#create-jenkins-job)
   * [TBD](Setup-Jenkins-on-Google-Cloud)
-* [Setup Nginx on Google Cloud](Setup Nginx on Google Cloud)
