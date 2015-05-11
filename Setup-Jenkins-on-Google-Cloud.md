@@ -174,7 +174,10 @@ sudo apt-get install jenkins
   * `rvm install ruby`
 5. Set Default:
   * `rvm use ruby --default`
-
+5. Install RubGems:
+  * `rvm rubygems current`
+5. Install Rails:
+  * `gem install rails`
 # Configure a build
 
 ## Create Jenkins Job
