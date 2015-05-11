@@ -12,3 +12,4 @@
   * [Configure a build](Setup-Jenkins-on-Google-Cloud#configure-a-build)
     * [Create Jenkins Job](Setup-Jenkins-on-Google-Cloud#create-jenkins-job)
   * [TBD](Setup-Jenkins-on-Google-Cloud)
+* [Setup Nginx on Google Cloud](Setup Nginx on Google Cloud)
