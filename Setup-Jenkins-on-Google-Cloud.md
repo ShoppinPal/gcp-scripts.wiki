@@ -178,6 +178,7 @@ sudo apt-get install jenkins
   * `rvm rubygems current`
 5. Install Rails:
   * `gem install rails`
+
 # Configure a build
 
 ## Create Jenkins Job
