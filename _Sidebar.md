@@ -12,5 +12,5 @@
   * [Setup Ruby](Setup-Jenkins-on-Google-Cloud#setup-ruby)
 * [Jenkins Job: Build and Deploy App locally](https://github.com/ShoppinPal/gcp-scripts/wiki/Jenkins-Job:-Build-and-Deploy-App-locally)
   * [Configure a build](https://github.com/ShoppinPal/gcp-scripts/wiki/Jenkins-Job:-Build-and-Deploy-App-locally#configure-a-build)
-    * [Create Jenkins Job](Jenkins-Job:-Build-and-Deploy-App-locally#create-jenkins-job)
+    * [Create Jenkins Job](https://github.com/ShoppinPal/gcp-scripts/wiki/Jenkins-Job:-Build-and-Deploy-App-locally#create-jenkins-job)
 * [TBD](Setup-Jenkins-on-Google-Cloud)
