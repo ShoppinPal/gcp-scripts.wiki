@@ -52,6 +52,6 @@ chown -R jenkins:jenkins /apps/
 if forever list | grep '/apps/warehouse/server/server.js' ; then
     forever stop /apps/warehouse/server/server.js
 fi
-DEBUG=shoppinpal:*,boot:create-model-instances,boot:create-role-resolver,common:models:* forever start /apps/warehouse/server/server.js
+DEBUG=shoppinpal:*,loopback:boot*,boot:create-model-instances,boot:create-role-resolver,common:models:* forever start /apps/warehouse/server/server.js
     ```
 1. Save Job
