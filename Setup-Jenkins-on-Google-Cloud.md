@@ -132,9 +132,10 @@ sudo apt-get install jenkins
   1. In `Publish Over SSH` add `SSH Server`
   1. Select server Name
   1. Hostname, IP, Domain
-  1. User who will be running shell script
-    1. @faisalrabbani - TODO: provide suggestions here on why it makes sense to run as `root` or someone else
-  1. Leave remote directory blank we use it if are to move artifacts automatically. 
+  1. User who will be running shell script (root)
+    1. In our application node server generates configuration files and forever module does not detect these files if forever process is run by any other user then root. For application run by node command we can use any user. 
+
+  1. Set remote directory where artifacts will be uploaded.
   1. In advanced setting check `Use password authentication, or use a different key` and give user password or key.
   1. Test Connection
   1. @faisalrabbani - TODO: add the image here - please make sure that any sensitive info is not displayed or is blurred out
