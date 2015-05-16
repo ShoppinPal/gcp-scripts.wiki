@@ -43,7 +43,7 @@ us-central1-f  us-central1  UP
 1. @faisalrabbani - TODO: please add a sample command that folks can copy/edit/paste
 
     ```
-    gcloud compute instances create NAME <name> --image "ubuntu-1404-trusty-v20150316" --machine-type "n1-standard-1" --network "jenkins"
+    gcloud compute instances create NAME <name> --image "ubuntu-1404-trusty-v20150316" --machine-type "n1-standard-1" --network "jenkins" --zone "<zone_id>"
     ```
 
 # Connect to your VM instance
