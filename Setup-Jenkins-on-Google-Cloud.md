@@ -169,7 +169,8 @@ sudo apt-get install jenkins
     source /etc/profile.d/rvm.sh
     rvm requirements
    ```
-   @faisalrabbani - TODO: please review if the code block above is accurate, the syntax seems a bit off to me, but that's just a gut feeling
+   
+
 4. Install Ruby:
   * `rvm install ruby`
 5. Set Default:
