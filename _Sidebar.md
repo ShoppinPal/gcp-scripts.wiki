@@ -1,4 +1,7 @@
 * [Setup Nginx on Google Cloud](Setup Nginx on Google Cloud)
+  * [Setup Nginx](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Nginx-on-Google-Cloud#setup-nginx)
+  * [Install Nginx](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Nginx-on-Google-Cloud#install-nginx)
+  * [Install SSL-Certificate](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Nginx-on-Google-Cloud#install-ssl-certificate)
 * [Setup Jenkins on Google Cloud](Setup-Jenkins-on-Google-Cloud)
   * [Install the gcloud command line tool](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Jenkins-on-Google-Cloud)
     * [Mac/Linux](Setup-Jenkins-on-Google-Cloud#maclinux)
