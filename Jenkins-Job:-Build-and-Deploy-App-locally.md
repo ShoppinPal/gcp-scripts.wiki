@@ -5,15 +5,14 @@
 1. Create a new job. The link to get started looks something like: `https://<jenkins-server>/view/All/newJob`
 1. Type: `free style`
 1. Check `This build is parameterized`
-  1. Add `String Parameter`
-  2. Name: `VM_EXTERNAL_IP`
-  3. Default Value: `<jenkins-server>`
+1. Add `String Parameter`
+  1. Name: `VM_EXTERNAL_IP`
+  2. Default Value: `<jenkins-server>`
     * ex: `jenkins-staging.shoppinpal.com`
 1. Add `File Parameter`
-  1. Add `File Parameter`
-  2. File location: `<File Location>`
+  1. File location: `<File Location>`
     * ex: `server/boot/seed.json`
-  3. Description: `<description>`
+  2. Description: `<description>`
 1. In `Source Code Management` choose `Git`
   1. Repository URL: `https://github.com/ShoppinPal/warehouse`
   2. Branch: `develop`
