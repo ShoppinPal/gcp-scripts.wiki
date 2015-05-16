@@ -16,5 +16,4 @@
 * [Jenkins Job: Build and Deploy App remotely](https://github.com/ShoppinPal/gcp-scripts/wiki/Jenkins-Job:-Build-and-Deploy-App-remotely)
   * [Configure a build](https://github.com/ShoppinPal/gcp-scripts/wiki/Jenkins-Job:-Build-and-Deploy-App-remotely#configure-a-build)
     * [Create Jenkins Job](https://github.com/ShoppinPal/gcp-scripts/wiki/Jenkins-Job:-Build-and-Deploy-App-remotely#create-jenkins-job)
-
 * [TBD](Setup-Jenkins-on-Google-Cloud)
