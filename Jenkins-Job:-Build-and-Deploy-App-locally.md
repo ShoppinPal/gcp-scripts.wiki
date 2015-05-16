@@ -1,6 +1,6 @@
-# Configure a build
+# Configure build
 
-## Create Jenkins Job
+## Create a Jenkins Job
 
 1. Create a new job. The link to get started looks something like: `https://<jenkins-server>/view/All/newJob`
 1. Type: `free style`
