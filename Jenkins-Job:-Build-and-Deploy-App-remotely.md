@@ -44,8 +44,8 @@ node_modules/grunt-cli/bin/grunt deploy:staging
     ```
 1. Add `Post-build Actions` as `Send build artifacts over ssh`
 1. Select the ssh server where your application should be deployed
-1. Add Transfer Set
-1. Provide the following `Exec Commands` and leave rest of the fields empty:
+  1. Add Transfer Set
+  2. Provide the following `Exec Commands` and leave rest of the fields empty:
 
     ```
 cd /apps
@@ -67,10 +67,10 @@ node_modules/bower/bin/bower install --allow-root
 node_modules/grunt-cli/bin/grunt deploy:staging
     ```
 1. Add Transfer Set
-1. Select Source files given in `File Parameter` and leave rest of fields empty. 
+2. Select Source files given in `File Parameter` and leave rest of fields empty. 
 
 1. Add Transfer Set
-1. Provide the following `Exec Commands` and leave rest of the fields empty:
+2. Provide the following `Exec Commands` and leave rest of the fields empty:
 
     ```
 cd  /apps/warehouse
