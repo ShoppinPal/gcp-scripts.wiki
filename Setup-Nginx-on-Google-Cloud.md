@@ -18,8 +18,10 @@ sudo apt-get install nginx
 1. Save **.key** and **.pem** in server
     * ex: `/etc/nginx/ssl`
 1. Add a new virtual host or edit default
-  1. vim `/etc/nginx/sites-available/default`
-  2. Redirect http traffic to https
+1. Edit host file
+vim `/etc/nginx/sites-available/default`
+
+1. Redirect http traffic to https
 
     ```
 server {
@@ -28,7 +30,7 @@ server {
 }
     ```
 
-  3. Add ssl certificate 
+1. Add ssl certificate 
 
     ```
 server {
@@ -55,4 +57,10 @@ server {
 
    }
 }
+    ```
+
+1. Restart nginx
+
+    ```
+/etc/init.d/nginx restart
     ```
