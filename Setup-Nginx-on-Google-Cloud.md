@@ -27,3 +27,32 @@ server {
     return 301 https://$host$request_uri;
 }
     ```
+
+  3. Add ssl certificate 
+
+    ```
+server {
+
+  listen   443;
+
+  ssl on;
+   ssl_certificate /etc/nginx/ssl/<CERTIFICATE_PEM>;
+   ssl_certificate_key /etc/nginx/ssl/<CERTIFICATE_KEY>;
+
+  server_name <DOMAIN_NAME>;
+#Redirect port application port to https
+   location / {
+
+       proxy_set_header        Host $host;
+       proxy_set_header        X-Real-IP $remote_addr;
+       proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
+       proxy_set_header        X-Forwarded-Proto $scheme;
+
+       # Fix the “It appears that your reverse proxy set up is broken" error.
+       proxy_pass          http://localhost:<APPLICATION_PORT>;
+       proxy_read_timeout  90;
+       proxy_redirect      http://localhost:<APPLICATION_PORT> https://<DOMAIN_NAME>;
+
+   }
+}
+    ```
