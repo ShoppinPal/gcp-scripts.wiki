@@ -15,12 +15,15 @@ sudo apt-get install nginx
 
 ## Install SSL-Certificate 
 1. Get SSL-Certificate from provider.
+
 1. Save **.key** and **.pem** in server
     * ex: `/etc/nginx/ssl`
 1. Add a new virtual host or edit default
-1. Edit host file
-vim `/etc/nginx/sites-available/default`
 
+1. Edit host file
+    ```
+vim `/etc/nginx/sites-available/default`
+    ```
 1. Redirect http traffic to https
 
     ```
@@ -42,7 +45,7 @@ server {
    ssl_certificate_key /etc/nginx/ssl/<CERTIFICATE_KEY>;
 
   server_name <DOMAIN_NAME>;
-#Redirect port application port to https
+#Redirect application port to https
    location / {
 
        proxy_set_header        Host $host;
