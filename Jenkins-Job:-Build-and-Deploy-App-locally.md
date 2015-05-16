@@ -9,6 +9,11 @@
   2. Name: `VM_EXTERNAL_IP`
   3. Default Value: `<jenkins-server>`
     * ex: `jenkins-staging.shoppinpal.com`
+1. Add `File Parameter`
+  1. Add `File Parameter`
+  2. File location: `<File Location>`
+    * ex: `server/boot/seed.json`
+  3. Description: `<description>`
 1. In `Source Code Management` choose `Git`
   1. Repository URL: `https://github.com/ShoppinPal/warehouse`
   2. Branch: `develop`
@@ -47,11 +52,17 @@ node_modules/grunt-cli/bin/grunt deploy:staging
     ```
 rm -r /apps/warehouse
 cp -r /var/lib/jenkins/workspace/warehouse /apps
-cp /data/seed.json /apps/warehouse/server/boot/
-chown -R jenkins:jenkins /apps/
+cp server/boot/seed.json /apps/warehouse/server/boot/
+cd  /apps/warehouse
 if forever list | grep '/apps/warehouse/server/server.js' ; then
-    forever stop /apps/warehouse/server/server.js
+        echo 'stopping /apps/warehouse/server/server.js'
+        forever stop /apps/warehouse/server/server.js
 fi
-DEBUG=shoppinpal:*,loopback:boot*,boot:create-model-instances,boot:create-role-resolver,common:models:* forever start /apps/warehouse/server/server.js
+if forever list | grep 'server/server.js' ; then
+        echo 'stopping server/server.js'
+        forever stop server/server.js
+
+fi
+NODE_ENV=staging DEBUG=shoppinpal:*,loopback:boot*,boot:create-model-instances,boot:create-role-resolver,common:models:* forever start server/server.js
     ```
 1. Save Job
