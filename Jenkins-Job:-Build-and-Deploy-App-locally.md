@@ -4,7 +4,7 @@
 
 1. Create a new job. The link to get started looks something like: `https://<jenkins-server>/view/All/newJob`
 1. Type: `free style`
-1. Check `This build is parameterized`
+1. Check `This build is parameterized` ***Give default values for all parameters, otherwise build triggered via git will fail.*** 
 1. Add `String Parameter`
   1. Name: `VM_EXTERNAL_IP`
   2. Default Value: `<jenkins-server>`
@@ -13,6 +13,21 @@
   1. File location: `<File Location>`
     * ex: `server/boot/seed.json`
   2. Description: `<description>`
+1. Add `String Parameter`
+  1. Name: `IW_STOCK_ORDER_WORKER_NAME `
+  2. Default Value: `<default_IW_STOCK_ORDER_WORKER_NAME>`
+1. Add `String Parameter`
+  1. Name: `IW_OAUTH_TOKEN `
+  2. Default Value: `<default_IW_OAUTH_TOKEN >`
+1. Add `String Parameter`
+  1. Name: `IW_URL`
+  2. Default Value: `<default_ IW_URL>`
+1. Add `String Parameter`
+  1. Name: `VEND_CLIENT_ID `
+  2. Default Value: `<default_VEND_CLIENT_ID>`
+1. Add `String Parameter`
+  1. Name: `VEND_CLIENT_SECRET `
+  2. Default Value: `<default_VEND_CLIENT_SECRET>`
 1. In `Source Code Management` choose `Git`
   1. Repository URL: `https://github.com/ShoppinPal/warehouse`
   2. Branch: `develop`
