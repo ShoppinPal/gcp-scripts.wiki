@@ -36,8 +36,7 @@
 1. In `Build` Add Build Step `Execute Shell` and give following commands as build steps
   1. @faisalrabbani - TODO: Is there a way to save the super long `echo` string as an environment variable and then spit it out like so: `echo -e $STAGING_CONFIG` in the build?
   1. @faisalrabbani - TODO: Is there some way to setup variable in Jenkins so that only the admin you created them can see the values but other jenkins users can still use them in their builds?
-  1. @faisalrabbani - TODO: Please parameterize the following: `IW_STOCK_ORDER_WORKER_NAME, IW_OAUTH_TOKEN, IW_URL, VEND_CLIENT_ID, VEND_CLIENT_SECRET, VM_EXTERNAL_PORT` and update the `echo blah blah` string to make use of those variables ... both here in the docs and in the actual jenkins build
-
+ 
     ```
 # sanity check VM_EXTERNAL_IP by spitting it out in the logs 
 echo $VM_EXTERNAL_IP
