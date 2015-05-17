@@ -4,16 +4,30 @@
 
 1. Create a new job. The link to get started looks something like: `https://<jenkins-server>/view/All/newJob`
 1. Type: `free style`
-1. Check `This build is parameterized`
-  1. Add `String Parameter`
-  2. Name: `VM_EXTERNAL_IP`
-  3. Default Value: `<jenkins-server>`
+1. Check `This build is parameterized` ***Give default values for all parameters, otherwise build triggered via git will fail.*** 
+1. Add `String Parameter`
+  1. Name: `VM_EXTERNAL_IP`
+  2. Default Value: `<jenkins-server>`
     * ex: `jenkins-staging.shoppinpal.com`
 1. Add `File Parameter`
-  1. Add `File Parameter`
-  2. File location: `<File Location>`
+  1. File location: `<File Location>`
     * ex: `server/boot/seed.json`
-  3. Description: `<description>`
+  2. Description: `<description>`
+1. Add `String Parameter`
+  1. Name: `IW_STOCK_ORDER_WORKER_NAME `
+  2. Default Value: `<default_IW_STOCK_ORDER_WORKER_NAME>`
+1. Add `String Parameter`
+  1. Name: `IW_OAUTH_TOKEN `
+  2. Default Value: `<default_IW_OAUTH_TOKEN >`
+1. Add `String Parameter`
+  1. Name: `IW_URL`
+  2. Default Value: `<default_ IW_URL>`
+1. Add `String Parameter`
+  1. Name: `VEND_CLIENT_ID `
+  2. Default Value: `<default_VEND_CLIENT_ID>`
+1. Add `String Parameter`
+  1. Name: `VEND_CLIENT_SECRET `
+  2. Default Value: `<default_VEND_CLIENT_SECRET>`
 1. In `Source Code Management` choose `Git`
   1. Repository URL: `https://github.com/ShoppinPal/warehouse`
   2. Branch: `develop`
@@ -27,7 +41,8 @@ echo $VM_EXTERNAL_IP
 
 # add a configuration file which should never be checked in to source
 # rather it should be controlled by the build process, like we do here
-echo '{ "restApiRoot": "/api", "host": "0.0.0.0", "port": 3000, "aclErrorStatus": 403, "remoting": { "json": { "limit": "50mb" } }, "site": { "baseUrl":"https://'"${VM_EXTERNAL_IP}"'", "proxyUrl": "" }, "logging": { "console": true, "file": false }, "prestashop":{ "apiKey":"" }, "vend":{ "auth_endpoint":"https://secure.vendhq.com/connect", "token_service":".vendhq.com/api/1.0/token", "client_id":"<secret>", "client_secret":"<secret>" }, "ironWorkersUrl":"https://worker-aws-us-east-1.iron.io:443/2/projects/<secret>/tasks/webhook", "ironWorkersOauthToken":"<secret>", "stockOrderWorker":"<secret>" }' > server/config.staging.json
+echo '{ "restApiRoot": "/api", "host": "0.0.0.0", "port": 3000, "aclErrorStatus": 403, "remoting": { "json": { "limit": "50mb" } }, "site": { "baseUrl":"https://'"${VM_EXTERNAL_IP}"'", "proxyUrl": "" }, "logging": { "console": true, "file": false }, "prestashop":{ "apiKey":"" }, "vend":{ "auth_endpoint":"https://secure.vendhq.com/connect", "token_service":".vendhq.com/api/1.0/token", "client_id":"'"${VEND_CLIENT_ID}"'", "client_secret":"'"${VEND_CLIENT_SECRET}"'" }, "ironWorkersUrl":"'"${IW_URL}"'", "ironWorkersOauthToken":"'"${IW_OAUTH_TOKEN}"'", "stockOrderWorker":"'"${IW_STOCK_ORDER_WORKER_NAME}"'" }' > server/config.staging.json
+
 
 # sanity check configuration by spitting it out in the logs
 cat server/config.staging.json
@@ -61,7 +76,8 @@ git pull
 echo $VM_EXTERNAL_IP
 # add a configuration file which should never be checked in to source
 # rather it should be controlled by the build process, like we do here
-echo '{ "restApiRoot": "/api", "host": "0.0.0.0", "port": 3000, "aclErrorStatus": 403, "remoting": { "json": { "limit": "50mb" } }, "site": { "baseUrl":"https://${VM_EXTERNAL_IP}", "proxyUrl": "" }, "logging": { "console": true, "file": false }, "prestashop":{ "apiKey":"" }, "vend":{ "auth_endpoint":"https://secure.vendhq.com/connect", "token_service":".vendhq.com/api/1.0/token", "client_id":"<secret>", "client_secret":<secret> }, "ironWorkersUrl":"https://worker-aws-us-east-1.iron.io:443/2/projects/<secret>/tasks/webhook", "ironWorkersOauthToken":"<secret>", "stockOrderWorker":"warehouse.manual" }' > server/config.staging.json
+echo '{ "restApiRoot": "/api", "host": "0.0.0.0", "port": 3000, "aclErrorStatus": 403, "remoting": { "json": { "limit": "50mb" } }, "site": { "baseUrl":"https://'"${VM_EXTERNAL_IP}"'", "proxyUrl": "" }, "logging": { "console": true, "file": false }, "prestashop":{ "apiKey":"" }, "vend":{ "auth_endpoint":"https://secure.vendhq.com/connect", "token_service":".vendhq.com/api/1.0/token", "client_id":"'"${VEND_CLIENT_ID}"'", "client_secret":"'"${VEND_CLIENT_SECRET}"'" }, "ironWorkersUrl":"'"${IW_URL}"'", "ironWorkersOauthToken":"'"${IW_OAUTH_TOKEN}"'", "stockOrderWorker":"'"${IW_STOCK_ORDER_WORKER_NAME}"'" }' > server/config.staging.json
+
 # sanity check configuration by spitting it out in the logs
 cat server/config.staging.json
 # install dependencies
