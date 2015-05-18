@@ -115,7 +115,7 @@ sudo apt-get install jenkins
   1. Give yourself a full access by checking the entire row for your user name
   1. Scroll all the way to the bottom, click `save`
   1. The configuration should look like the picture below:
-    1. @faisalrabbani - TODO: add the image here
+    1. ![Jenkins-security-metrix](https://github.com/ShoppinPal/gcp-scripts/blob/master/images/jenkins-security.png)
   1. At this point you will be take back to the top page, and Jenkins is successfully secured.
 5. Restart Jenkins: run `service jenkins restart` or `/etc/init.d/jenkins start`
 6. Now you need to create an user for yourself
@@ -138,7 +138,7 @@ sudo apt-get install jenkins
   1. Set remote directory where artifacts will be uploaded.
   1. In advanced setting check `Use password authentication, or use a different key` and give user password or key.
   1. Test Connection
-  1. @faisalrabbani - TODO: add the image here - please make sure that any sensitive info is not displayed or is blurred out
+  1. ![Add ssh-server](https://github.com/ShoppinPal/gcp-scripts/blob/master/images/ssh-server.png)
 
 # Setup NodeJS
 1. Install PPA
