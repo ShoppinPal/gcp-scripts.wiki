@@ -63,6 +63,7 @@ us-central1-f  us-central1  UP
 ## Install `gcloud` on your VM
 
 Use `ssh` to connect directly with the VM instance
+
 1. Install gcloud:
   * `export CLOUDSDK_PYTHON_SITEPACKAGES=1; export CLOUDSDK_CORE_DISABLE_PROMPTS=1; curl -s https://sdk.cloud.google.com | bash`
 2. Reload the shell session:
