@@ -173,7 +173,7 @@ sudo apt-get install jenkins
    
 
 4. Install Ruby:
-  * `rvm install ruby`
+  * `rvm install ruby`  
 5. Set Default:
   * `rvm use ruby --default`
 5. Install RubGems:
@@ -188,8 +188,8 @@ gcloud compute images create node-image --source-disk <instance-disk(here node-v
     ```
 
 # Load a VM from image
-
-1. Create instance via following command 
+ 
+1. Select recently saved image and use following command to create instance
 
     ```
     gcloud compute instances create NAME <name> --image "node-image" --machine-type "n1-standard-1" --network "jenkins" --zone "<zone_id>"
