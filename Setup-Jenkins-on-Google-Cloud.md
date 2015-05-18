@@ -181,10 +181,16 @@ sudo apt-get install jenkins
 5. Install Rails:
   * `gem install rails`
 
-# Save a VM snapshot
+# Save a VM image
+1. Use this command to save image
+   ```
+gcloud compute images create node-image --source-disk <instance-disk(here node-vm)> --source-disk-zone  <your-zone>
+    ```
 
-@faisalrabbani - TODO: add instructions
+# Load a VM from image
 
-# Load a VM snapshot
+1. Create instance via following command 
 
-@faisalrabbani - TODO: add instructions
+    ```
+    gcloud compute instances create NAME <name> --image "node-image" --machine-type "n1-standard-1" --network "jenkins" --zone "<zone_id>"
+    ```
