@@ -88,7 +88,7 @@ cat ~/.config/gcloud/properties # proof that this was done right
 5. Verify credentials setup
   * gcloud compute instances list --project $YOUR_PROJECT_ID
   * it should show some results if you've setup the credentials properly
-6. @faisalrabbani - TODO: What do use to copy the bits from jenkins machine to another one? Do you use `gcloud` or `scp`? Whichever one you use, create a separate section with instructions on how to move the bits to another machine in the sections below. Don't overwrite existing instructions though.
+
 
 1. Install
 
