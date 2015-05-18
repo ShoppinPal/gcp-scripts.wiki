@@ -12,7 +12,7 @@
 * [Save a VM image](Save a VM image)
   * [Save VM Image](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Jenkins-on-Google-Cloud#save-a-vm-image)
 * [Load a VM from image](Load a VM from image)
-  * [Load a VM from image]https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Jenkins-on-Google-Cloud#load-a-vm-from-image)
+  * [Load a VM from image](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Jenkins-on-Google-Cloud#load-a-vm-from-image)
 * [Setup Nginx on Google Cloud](Setup Nginx on Google Cloud)
   * [Setup Nginx](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Nginx-on-Google-Cloud#setup-nginx)
   * [Install Nginx](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Nginx-on-Google-Cloud#install-nginx)
