@@ -16,7 +16,7 @@
     ```
 	Machine Type: n1-standard-1 (1 vCPU, 3.75 GB Memory)
 	image:	ubuntu-1404-trusty-v20150316
-	network: jenkins
+	network: <fill it in>
     ```
 1. Set up the following environment variables for your terminal:
 
@@ -43,7 +43,7 @@ us-central1-f  us-central1  UP
 1. Create instance via following command 
 
     ```
-    gcloud compute instances create NAME <name> --image "ubuntu-1404-trusty-v20150316" --machine-type "n1-standard-1" --network "jenkins" --zone "<zone_id>"
+    gcloud compute instances create NAME <name> --image "ubuntu-1404-trusty-v20150316" --machine-type "n1-standard-1" --network "<fill it in>" --zone "<zone_id>"
     ```
 
 # Connect to your VM instance
