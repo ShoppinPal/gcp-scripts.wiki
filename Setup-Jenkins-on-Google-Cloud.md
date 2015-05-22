@@ -50,7 +50,7 @@ us-central1-f  us-central1  UP
 
 1. In your local terminal run `gcloud auth login` which will kick off your browser and take you through an interactive login process
 2. Set your default project, and then all your commands will run in context of that project, moving forward: `gcloud config set project $YOUR_PROJECT_ID`
-3. Use `ssh` to connect directly with the VM instance you created earlier: `gcloud compute ssh jenkins --zone $YOUR_ZONE`
+3. Use `ssh` to connect directly with the VM instance you created earlier: `gcloud compute ssh $INSTANCE_NAME --zone $YOUR_ZONE`
 
 ## Install Basic Packages
 1. On bare metal we will need some basic packages to start us off:
