@@ -61,9 +61,9 @@ It's ok to leave out the --network part, GCE will assign a "default" network whi
     sudo apt-get install git
     ```
 
-## Install `gcloud` on your VM
+## Optional - Install `gcloud` on your VM
 
-It only makes sense to do this if you will be moving the build bits around via gcloud. In our Jenkins we don't use gcloud for file transfers. Here are the instructions for something like CodeShip, which are more convoluted than what they should be for an instance running on GCE because GCE instances are provisioned with proper gcloud auth credentials. []()
+It only makes sense to do this if you will be moving the build bits around via gcloud. In our Jenkins we don't use gcloud for file transfers. Here are the instructions for something like CodeShip, which are more convoluted than what they should be for an instance running on GCE because GCE instances are provisioned with proper gcloud auth credentials. [Install gcloud on CodeShip](Install-gcloud-on-CodeShip)
 
 ## Setup Jenkins
 1. Install
