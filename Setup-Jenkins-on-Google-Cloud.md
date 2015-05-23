@@ -157,11 +157,40 @@ sudo apt-get install jenkins
 5. Install Rails:
   * `gem install rails`
 
-# Save a VM image
+# Save a Jenkins VM image
+1. Use this command to save image
+   ```
+gcloud compute images create jenkins --source-disk <instance-disk(here jenkins-image)> --source-disk-zone  <your-zone>
+    ```
+
+
+# Load Jenkins Instance from Image
+ 
+1. Select recently saved image and use following command to create instance
+
+    ```
+    gcloud compute instances create NAME <name> --image "jenkins" --machine-type "n1-standard-1" --zone "<zone_id>"
+    ```
+2. Configure ssl certificate following instructions [here](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Nginx-on-Google-Cloud#install-ssl-certificate)
+
+3. Restart nginx
+
+    ```
+/etc/init.d/nginx restart
+    ```
+
+4/ Start Jenkins
+    ```
+/etc/init.d/jenkins restart
+    ```
+
+
+
+# Save a Node VM image
 1. Use this command to save image
    ```
 gcloud compute images create node --source-disk <instance-disk(here node-image)> --source-disk-zone  <your-zone>
-    ```
+    ``` 
 
 # Load a VM from image
  
@@ -170,4 +199,9 @@ gcloud compute images create node --source-disk <instance-disk(here node-image)>
     ```
     gcloud compute instances create NAME <name> --image "node" --machine-type "n1-standard-1" --zone "<zone_id>"
     ```
-2. Configure ssl certificate following instructions [here](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup%20Nginx%20on%20Google%20Cloud#install-ssl-certificate)
+2. Configure ssl certificate following instructions [here](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Nginx-on-Google-Cloud#install-ssl-certificate)
+
+3. Restart nginx
+    ```
+    /etc/init.d/nginx restart
+    ```
