@@ -170,3 +170,4 @@ gcloud compute images create node-image --source-disk <instance-disk(here node)>
     ```
     gcloud compute instances create NAME <name> --image "node" --machine-type "n1-standard-1" --zone "<zone_id>"
     ```
+2. Configure ssl certificate following instructions [here](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup%20Nginx%20on%20Google%20Cloud#install-ssl-certificate)
