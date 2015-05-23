@@ -160,7 +160,7 @@ sudo apt-get install jenkins
 # Save a VM image
 1. Use this command to save image
    ```
-gcloud compute images create node-image --source-disk <instance-disk(here node)> --source-disk-zone  <your-zone>
+gcloud compute images create node --source-disk <instance-disk(here node-image)> --source-disk-zone  <your-zone>
     ```
 
 # Load a VM from image
