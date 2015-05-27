@@ -74,7 +74,7 @@ sudo sh -c 'echo deb http://pkg.jenkins-ci.org/debian binary/ > /etc/apt/sources
 sudo apt-get update
 sudo apt-get install jenkins
     ```
-2. Change Port: run `vim /etc/default/jenkins` and edit the file as follows:
+2. Check if 8080 is being used on your VM, if not there's no need to change the port. Otherwise change Port as follows: run `vim /etc/default/jenkins` and edit the file as follows (note: on some systems this file may be readonly and you may need to use sudo for the edit command):
 
     ```
     # port for HTTP connector (default 8080; disable with -1)
