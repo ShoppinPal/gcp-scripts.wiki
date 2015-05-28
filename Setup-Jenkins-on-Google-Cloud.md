@@ -93,7 +93,7 @@ sudo apt-get install jenkins
   1. The configuration should look like the picture below:
     1. ![Jenkins-security-metrix](https://github.com/ShoppinPal/gcp-scripts/blob/master/images/jenkins-security.png)
   1. At this point you will be take back to the top page, and Jenkins is successfully secured.
-5. Restart Jenkins: run `service jenkins restart` or `/etc/init.d/jenkins start`
+5. Restart Jenkins: run `service jenkins restart` or `/etc/init.d/jenkins start` (may need to run prefixed with sudo if the system complains about only being able to run this as super user). 
 6. Now you need to create an user for yourself
   1. click `login` at the top right portion of the page
   1. Choose `create an account`
