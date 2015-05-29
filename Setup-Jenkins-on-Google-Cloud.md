@@ -226,4 +226,6 @@ ssh-keygen -t rsa
 4. Enter file name
 5. Enter passphrase (empty for no passphrase)
 6. copy private key
-pbcopy < ~/.ssh/id_rsa
+    ```
+pbcopy < ~/.ssh/id_rsa    
+    ```
