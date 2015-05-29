@@ -208,6 +208,7 @@ gcloud compute images create node --source-disk <instance-disk(here node-image)>
 
 # Create ssh-key 
 To create ssh keys for user root run follow these instructions 
+
 1. Switch user root
     ```
 sudo su
