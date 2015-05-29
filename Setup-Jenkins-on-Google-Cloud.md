@@ -225,7 +225,8 @@ ssh-keygen -t rsa
     ```
 4. Enter file name
 5. Enter passphrase (empty for no passphrase)
-6. copy private key
+6. Add public key in authorized keys
+
     ```
-pbcopy < ~/.ssh/id_rsa    
+cat id_rsa.pub >> authorized_keys
     ```
