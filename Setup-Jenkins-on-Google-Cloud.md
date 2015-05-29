@@ -205,3 +205,23 @@ gcloud compute images create node --source-disk <instance-disk(here node-image)>
     ```
     /etc/init.d/nginx restart
     ```
+
+# Create ssh-key 
+To create ssh keys for user root run follow these instructions 
+1. Switch user root
+    ```
+sudo su
+    ```
+
+2. Change ssh directory 
+    ```
+cd ~/.ssh
+    ```
+3. Generate ssh-key
+    ```
+ssh-key -t rsa
+    ```
+4. Enter file name
+5. Enter passphrase (empty for no passphrase)
+6. copy private key
+pbcopy < ~/.ssh/id_rsa
