@@ -113,9 +113,9 @@ sudo apt-get install jenkins
 
   1. Set remote directory where artifacts will be uploaded.
   1. In advanced setting check `Use password authentication, or use a different key` and give user password or key.
+  1. You can create ssh-keys following instructions [here](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Jenkins-on-Google-Cloud#create-ssh-key)
   1. Test Connection
   1. ![Add ssh-server](https://github.com/ShoppinPal/gcp-scripts/blob/master/images/ssh-server.png)
-  1. You can create ssh-keys following instructions [here](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Jenkins-on-Google-Cloud#create-ssh-key)
 
 # Setup NodeJS
 1. Install PPA
