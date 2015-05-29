@@ -102,7 +102,7 @@ sudo apt-get install jenkins
 
 ## Jenkins Plugins
 1. Install a plugin so that we can publish Over SSH
-  1. Find Plugin Publish over SSH and install it without restarting jenkins. ex: `https://<jenkins-server>/pluginManager/available`
+  1. Go to `https://<jenkins-server>/pluginManager/available` (alternately click the `Manage` button on left navigation > Plugin Manager), find the plugin "Publish over SSH plugin" and choose the option to Install without Restart at the bottom.  
 2. Configuring SSH Servers
   1. `Jenkins > Configure System` ex: `https://<jenkins-server>.shoppinpal.com/configure`
   1. In `Publish Over SSH` add `SSH Server`
