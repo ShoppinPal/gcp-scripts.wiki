@@ -85,6 +85,11 @@ sudo apt-get install jenkins
     # port for HTTP connector (default 8080; disable with -1)
     HTTP_PORT=9090
     ````
+3. To access Jenkins you need to add firewall rule to open port in gce-networks
+   1. Select Network
+      ![Select Network](https://github.com/ShoppinPal/gcp-scripts/blob/master/images/gce-default-network.png)
+   2. Add firewall rule to allow Jenkins port
+      ![Add firewall rule to allow Jenkins port](https://github.com/ShoppinPal/gcp-scripts/blob/master/images/gce-add-firewall-rule.png)
 3. Start Jenkins: run `sudo /etc/init.d/jenkins start`
 4. Setting Security
   1. Go to the `Configure Global Security` screen (http://server/jenkins/configureSecurity/) and choose `enable security`. An alternate URL to try is http://server:8080/configureSecurity
@@ -94,7 +99,7 @@ sudo apt-get install jenkins
   1. Give anonymous user the read access or uncheck all. 
   1. In the text box below the table, type in your user name (you'd be creating this later) and click "add"
   1. Give yourself a full access by checking the entire row for your user name
-  1. Scroll all the way to the bottom, click `save`
+  1. Scroll all the way to the bottom, click `save` 
   1. The configuration should look like the picture below:
     1. ![Jenkins-security-metrix](https://github.com/ShoppinPal/gcp-scripts/blob/master/images/jenkins-security.png)
   1. At this point you will be take back to the top page, and Jenkins is successfully secured.
