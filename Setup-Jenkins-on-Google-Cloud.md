@@ -236,6 +236,9 @@ ssh-keygen -t rsa
 4. Enter file name
 5. Enter passphrase (empty for no passphrase)
 6. Add public key in authorized keys
+  1. Copy public key you just created (id_rsa.pub)
+  2. Add that key in end of authorized keys ~/.ssh/authorized_keys
+  3. You can copy and insert public key in authorized keys via this command
 
     ```
 cat id_rsa.pub >> authorized_keys
