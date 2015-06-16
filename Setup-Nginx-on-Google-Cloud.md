@@ -67,3 +67,12 @@ server {
     ```
 /etc/init.d/nginx restart
     ```
+
+## Troubleshoot Nginx
+
+1. All the files should be easily listable: `ls -alrt /etc/nginx/`
+2. Have a peek at `cat /etc/nginx/sites-available/default` to make sure that all is as you think it should be
+3. You can also peek at `cat /etc/nginx/nginx.conf` to see where the log files for nginx go:
+  1. `/var/log/nginx/access.log`
+  2. `/var/log/nginx/error.log`
+  3. and `tail` or `less` those files if needed for troubleshooting
