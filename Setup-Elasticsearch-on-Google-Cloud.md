@@ -1,5 +1,6 @@
 ## Install
 ```
+    0  sudo su
     1  sudo apt-get update
     2  sudo apt-get install python-software-properties
     3  sudo add-apt-repository ppa:webupd8team/java
