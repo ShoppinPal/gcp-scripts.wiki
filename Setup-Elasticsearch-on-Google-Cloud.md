@@ -67,6 +67,44 @@
    44  service elasticsearch status
         * elasticsearch is running
 ```
+### Failed attempt to install Shield as a plugin
+```
+$ cd /usr/share/elasticsearch
+$ ./bin/plugin -i elasticsearch/license/latest
+-> Installing elasticsearch/license/latest...
+Trying http://download.elasticsearch.org/elasticsearch/license/license-latest.zip...
+Downloading ...............DONE
+Installed elasticsearch/license/latest into /usr/share/elasticsearch/plugins/license
+
+$ ./bin/plugin -i elasticsearch/shield/latest
+-> Installing elasticsearch/shield/latest...
+Trying http://download.elasticsearch.org/elasticsearch/shield/shield-latest.zip...
+Downloading ...............DONE
+Installed elasticsearch/shield/latest into /usr/share/elasticsearch/plugins/shield
+
+$ service elasticsearch restart
+ * Stopping Elasticsearch Server                                                                            [ OK ] 
+ * Starting Elasticsearch Server                                                                            [ OK ] 
+
+$ less /var/log/elasticsearch/es_shoppinpal.log
+[Spot] version[1.1.2], pid[18013], build[e511f7b/2014-05-22T12:27:39Z]
+[INFO ][node] [Spot] initializing ...
+[WARN ][plugins] [Spot] failed to load plugin from [jar:file:/usr/share/elasticsearch/plugins/shield/elasticsearch-shield-1.1.1.jar!/es-plugin.properties]
+org.elasticsearch.ElasticsearchException: Failed to load plugin class [org.elasticsearch.shield.ShieldPlugin]
+    at org.elasticsearch.plugins.PluginsService.loadPlugin(PluginsService.java:512)
+    ...
+    Caused by: java.lang.NoClassDefFoundError: org/elasticsearch/ElasticsearchException$WithRestHeaders
+    ... 7 more
+
+# Post on forums: https://discuss.elastic.co/t/which-version-of-elasticsearch-does-shield-work-with/27677
+$  ./bin/plugin -remove elasticsearch/shield/latest
+-> Removing elasticsearch/shield/latest 
+Removed elasticsearch/shield/latest
+
+$ service elasticsearch restart
+ * Stopping Elasticsearch Server                                                                            [ OK ] 
+ * Starting Elasticsearch Server
+```
 
 ## Administrative Tasks
 ```
