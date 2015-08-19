@@ -96,7 +96,12 @@ org.elasticsearch.ElasticsearchException: Failed to load plugin class [org.elast
     Caused by: java.lang.NoClassDefFoundError: org/elasticsearch/ElasticsearchException$WithRestHeaders
     ... 7 more
 
-# Post on forums: https://discuss.elastic.co/t/which-version-of-elasticsearch-does-shield-work-with/27677
+###
+## Posted on forums:
+## https://discuss.elastic.co/t/which-version-of-elasticsearch-does-shield-work-with/27677
+###
+
+$  ./bin/plugin -remove elasticsearch/license/latest
 $  ./bin/plugin -remove elasticsearch/shield/latest
 -> Removing elasticsearch/shield/latest 
 Removed elasticsearch/shield/latest
@@ -134,4 +139,3 @@ $ service elasticsearch restart
          }
        }
 ```
-
