@@ -15,11 +15,18 @@ sudo apt-get install nginx
 
 ## Install SSL-Certificate 
 1. Get SSL-Certificate from provider.
-  * DNSimple: Domains > *drill down into your domain* > Domain *tab on left side* > SSL Certificates *header* > *drill down into your certificate* > Certificate *section* > Install the SSL certificate
-  * Enjoy the crisp / clear instructions: ![](http://blog.dnsimple.com/files/2014/dnsimple-certificates-install-wizard-scenarios.png)
+  * DNSimple: Domains > *drill down into your domain* > Domain *tab on left side* > SSL Certificates *header* > *drill down into your certificate* > Certificate *section* > Install the SSL certificate > *Enjoy the crisp / clear instructions* ![](http://blog.dnsimple.com/files/2014/dnsimple-certificates-install-wizard-scenarios.png)
 
 1. Save **.key** and **.pem** in server
-    * ex: `/etc/nginx/ssl`
+  * ex: `/etc/nginx/ssl`
+  * Example:
+
+    ```
+  $ gcloud compute instances list
+  $ gcloud compute copy-files ~/Downloads/MY_DOMAIN.key root@INSTANCE_NAME:/home/myUsername --zone INSTANCE_ZONE
+  $ gcloud compute copy-files ~/Downloads/MY_DOMAIN.pem root@INSTANCE_NAME:/home/myUsername --zone INSTANCE_ZONE
+    ```
+  * blah
 1. Add a new virtual host or edit default
 
 1. Edit host file
