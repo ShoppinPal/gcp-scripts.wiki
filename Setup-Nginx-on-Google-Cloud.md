@@ -118,6 +118,13 @@ $ ls -alrt /etc/ssl/
     }
     ```
 
+1. Test the Nginx configuration:
+
+  ```
+  $ /etc/init.d/nginx configtest /etc/nginx/sites-available/default
+   * Testing nginx configuration [ OK ]
+  ```
+
 1. Restart nginx
 
     ```
