@@ -70,6 +70,7 @@ $ ls -alrt /etc/ssl/
           ssl_certificate_key /etc/nginx/ssl/<CERTIFICATE_KEY>;
 
       server_name <DOMAIN_NAME>;
+
       #Redirect application port to https
       location / {
 
