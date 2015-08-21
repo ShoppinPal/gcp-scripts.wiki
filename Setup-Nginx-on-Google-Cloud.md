@@ -18,7 +18,7 @@ sudo apt-get install nginx
   * DNSimple: Domains > *drill down into your domain* > Domain *tab on left side* > SSL Certificates *header* > *drill down into your certificate* > Certificate *section* > Install the SSL certificate > *Enjoy the crisp / clear instructions* ![](http://blog.dnsimple.com/files/2014/dnsimple-certificates-install-wizard-scenarios.png)
 
 1. Save **.key** and **.pem** in server
-  * ex: `/etc/nginx/ssl`
+  * You may choose to use either `/etc/nginx/ssl` or `/etc/ssl`
   * Example:
 
     ```
@@ -49,10 +49,7 @@ $ ls -alrt /etc/ssl/
   * blah
 1. Add a new virtual host or edit default
 
-1. Edit host file
-    ```
-vim `/etc/nginx/sites-available/default`
-    ```
+1. Edit host file: `vi /etc/nginx/sites-available/default`
 1. Redirect http traffic to https
 
     ```
