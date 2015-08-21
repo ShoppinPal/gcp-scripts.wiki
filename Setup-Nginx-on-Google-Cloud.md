@@ -92,30 +92,30 @@ $ ls -alrt /etc/ssl/
   1. `vi /etc/nginx/sites-available/default` (still requires substitutions based on your setup)
 
     ```
-server {
-    listen 80;
-    return 301 https://$host$request_uri;
-}
-server {
-  listen   443;
-  ssl on;
-    ssl_certificate /etc/nginx/ssl/MY_domain_com.pem;
-    ssl_certificate_key /etc/nginx/ssl/MY_domain_com.key;
-  server_name mySubDomainName.domain.com;
-  location / {
-    proxy_set_header        Host $host;
-    proxy_set_header        X-Real-IP $remote_addr;
-    proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_set_header        X-Forwarded-Proto $scheme;
-    proxy_connect_timeout       600;
-    proxy_read_timeout          1200;
-    proxy_send_timeout          600;
-    send_timeout                600;
-    # Fix the "It appears that your reverse proxy set up is broken" error.
-    proxy_pass          http://localhost:1337;
-    proxy_redirect      http://localhost:1337 https://mySubDomainName.domain.com;
-  }
-}
+    server {
+        listen 80;
+        return 301 https://$host$request_uri;
+    }
+    server {
+      listen   443;
+      ssl on;
+        ssl_certificate /etc/nginx/ssl/MY_domain_com.pem;
+        ssl_certificate_key /etc/nginx/ssl/MY_domain_com.key;
+      server_name mySubDomainName.domain.com;
+      location / {
+        proxy_set_header        Host $host;
+        proxy_set_header        X-Real-IP $remote_addr;
+        proxy_set_header        X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header        X-Forwarded-Proto $scheme;
+        proxy_connect_timeout       600;
+        proxy_read_timeout          1200;
+        proxy_send_timeout          600;
+        send_timeout                600;
+        # Fix the "It appears that your reverse proxy set up is broken" error.
+        proxy_pass          http://localhost:1337;
+        proxy_redirect      http://localhost:1337 https://mySubDomainName.domain.com;
+      }
+    }
     ```
 
 1. Restart nginx
