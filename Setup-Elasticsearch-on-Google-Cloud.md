@@ -67,7 +67,14 @@
    44  service elasticsearch status
         * elasticsearch is running
 ```
-### Failed attempt to install Shield as a plugin
+
+## Remove Plugin: Marvel
+```
+$ cd /usr/share/elasticsearch
+$ ./bin/plugin -remove elasticsearch/marvel/latest
+```
+
+## Add/Remove Plugin: Shield
 ```
 $ cd /usr/share/elasticsearch
 $ ./bin/plugin -i elasticsearch/license/latest
