@@ -194,7 +194,7 @@ gcloud compute images create jenkins --source-disk <instance-disk(here jenkins-i
 /etc/init.d/nginx restart
     ```
 
-4/ Start Jenkins
+4. Start Jenkins
     ```
 /etc/init.d/jenkins restart
     ```
