@@ -43,7 +43,11 @@ us-central1-f  us-central1  UP
 1. Create instance via following command 
 
     ```
-    gcloud compute instances create NAME <name> --image "ubuntu-1404-trusty-v20150316" --machine-type "n1-standard-1" --network "<fill it in>" --zone "<zone_id>"
+    gcloud compute instances create NAME <name> \
+--image "ubuntu-1404-trusty-v20150316" \
+--machine-type "n1-standard-1" \
+--network "<fill it in>" \
+--zone "<zone_id>"
     ```
 It's ok to leave out the --network part, GCE will assign a "default" network which works fine. 
 
