@@ -237,13 +237,12 @@ cd ~/.ssh
     ```
 ssh-keygen -t rsa
     ```
-4. Enter file name
-5. Enter passphrase (empty for no passphrase)
-6. Add public key in authorized keys
+4. Choose the default file name
+5. Do not set passphrase, leave it empty, because Jenkins cannot properly work with it, even when the correct passphrase is supplied to its configuration
+6. Add public key in authorized keys for your target servers where your jenkins machine will publish artifacts
   1. Copy public key you just created (id_rsa.pub)
-  2. Add that key in end of authorized keys ~/.ssh/authorized_keys
-  3. You can copy and insert public key in authorized keys via this command
-
+  2. Add that key in end of authorized keys `sudo su && vi ~/.ssh/authorized_keys`
+  3. You can copy and insert public key in authorized keys via this command (if you moved the entire file over)
     ```
 cat id_rsa.pub >> authorized_keys
     ```
