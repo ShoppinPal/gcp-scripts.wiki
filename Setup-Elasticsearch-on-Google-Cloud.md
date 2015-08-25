@@ -146,3 +146,7 @@ $ service elasticsearch restart
          }
        }
 ```
+
+## Secure with nginx
+1. 
+2. https://www.digitalocean.com/community/tutorials/how-to-set-up-http-authentication-with-nginx-on-ubuntu-12-10
