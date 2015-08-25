@@ -148,5 +148,5 @@ $ service elasticsearch restart
 ```
 
 ## Secure with nginx
-1. 
+1. https://github.com/ShoppinPal/gcp-scripts/wiki/Setup%20Nginx%20on%20Google%20Cloud
 2. https://www.digitalocean.com/community/tutorials/how-to-set-up-http-authentication-with-nginx-on-ubuntu-12-10
