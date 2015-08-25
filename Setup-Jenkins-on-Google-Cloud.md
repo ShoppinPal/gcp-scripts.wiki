@@ -242,7 +242,4 @@ ssh-keygen -t rsa
 6. Add public key in authorized keys for your target servers where your jenkins machine will publish artifacts
   1. Copy public key you just created (id_rsa.pub)
   2. Add that key in end of authorized keys `sudo su && vi ~/.ssh/authorized_keys`
-  3. You can copy and insert public key in authorized keys via this command (if you moved the entire file over)
-    ```
-cat id_rsa.pub >> authorized_keys
-    ```
+  3. You can copy and insert public key in authorized keys via this command (if you moved the entire file over): `cat id_rsa.pub >> authorized_keys`
