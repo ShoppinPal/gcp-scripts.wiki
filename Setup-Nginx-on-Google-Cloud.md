@@ -139,3 +139,41 @@ $ ls -alrt /etc/ssl/
   1. `/var/log/nginx/access.log`
   2. `/var/log/nginx/error.log`
   3. and `tail` or `less` those files if needed for troubleshooting
+
+## Advanced
+
+### Measure Response Times
+1. By default, a [log format](http://nginx.org/en/docs/http/ngx_http_log_module.html#log_format) named `combined` is used:
+
+  ```
+  log_format combined '$remote_addr - $remote_user [$time_local] '
+                      '"$request" $status $body_bytes_sent '
+                      '"$http_referer" "$http_user_agent"';
+  ```
+1. Define a new one named `timed_combined` in `/etc/nginx/nginx.conf`
+
+  ```
+  log_format timed_combined '$remote_addr - $remote_user [$time_local] '
+                            '"$request" $status $body_bytes_sent '
+                            '"$http_referer" "$http_user_agent"'
+                            '$request_time $upstream_response_time $pipe';
+  ```
+1. Next, modify access_log directive to use the new format:
+
+  ```
+  access_log /var/log/nginx/access.log timed_combined;
+  ```
+1. For example, my finished one looks like:
+
+  ```
+        # edited by Pulkit Singhal on Tue Sep 8th 2015
+        log_format timed_combined '$remote_addr - $remote_user [$time_local] '
+                                  '"$request" $status $body_bytes_sent '
+                                  '"$http_referer" "$http_user_agent"'
+                                  '$request_time $upstream_response_time $pipe';
+        #access_log /var/log/nginx/access.log;
+        access_log /var/log/nginx/access.log timed_combined;
+  ```
+1. References:
+  1. https://www.scalyr.com/community/guides/an-in-depth-guide-to-nginx-metrics
+  1. https://lincolnloop.com/blog/tracking-application-response-time-nginx/
