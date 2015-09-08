@@ -177,3 +177,4 @@ $ ls -alrt /etc/ssl/
 1. References:
   1. https://www.scalyr.com/community/guides/an-in-depth-guide-to-nginx-metrics
   1. https://lincolnloop.com/blog/tracking-application-response-time-nginx/
+1. Use logentries or papertrailapp or whatever to analyze your logs and aggregate the response-time metrics into a human readable report
