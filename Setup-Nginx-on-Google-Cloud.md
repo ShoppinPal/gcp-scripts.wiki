@@ -163,6 +163,8 @@ $ ls -alrt /etc/ssl/
                                   '"$request" $status $body_bytes_sent '
                                   '"$http_referer" "$http_user_agent" '
                                   '{'
+                                  '"request": "$request",'
+                                  '"status": "$status",'
                                   '"request_time": "$request_time",'
                                   '"upstream_response_time": "$upstream_response_time",'
                                   '"pipe": "$pipe"'
