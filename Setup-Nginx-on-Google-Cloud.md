@@ -190,6 +190,7 @@ $ ls -alrt /etc/ssl/
 1. References:
   1. https://www.scalyr.com/community/guides/an-in-depth-guide-to-nginx-metrics
   1. https://lincolnloop.com/blog/tracking-application-response-time-nginx/
+  1. https://blog.logentries.com/2014/08/json-logging-in-apache-and-nginx-with-logentries/
 1. Use logentries or papertrailapp or whatever to analyze your logs and aggregate the response-time metrics into a human readable report
   1. logentries queries:
     1. To find logs whose last three values come after a double-quote (http_user_agent info ends with a double-quote) and are enclosed inside square-brackets: `/\" (\[.*\]) (\[.*\]) (\[.*\])$/`
