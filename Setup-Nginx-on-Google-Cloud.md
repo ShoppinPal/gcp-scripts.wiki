@@ -178,3 +178,6 @@ $ ls -alrt /etc/ssl/
   1. https://www.scalyr.com/community/guides/an-in-depth-guide-to-nginx-metrics
   1. https://lincolnloop.com/blog/tracking-application-response-time-nginx/
 1. Use logentries or papertrailapp or whatever to analyze your logs and aggregate the response-time metrics into a human readable report
+  1. logentries queries:
+    1. To find logs whose last three values come after a double-quote (http_user_agent info ends with a double-quote) and are enclosed inside square-brackets: `/\" (\[.*\]) (\[.*\]) (\[.*\])$/`
+    1. To create a graph by introducing captcha groups(named grouping) into the query, switch to advanced mode anf use: `where(/\" (?P<request_time>\[.*\]) (\[.*\]) (\[.*\])$/) groupby(request_time)`
