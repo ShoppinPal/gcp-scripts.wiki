@@ -153,24 +153,37 @@ $ ls -alrt /etc/ssl/
 1. Define a new one named `timed_combined` in `/etc/nginx/nginx.conf`
 
   ```
-  log_format timed_combined '$remote_addr - $remote_user [$time_local] '
-                            '"$request" $status $body_bytes_sent '
-                            '"$http_referer" "$http_user_agent"'
-                            '$request_time $upstream_response_time $pipe';
+        log_format timed_combined '$remote_addr - $remote_user [$time_local] '
+                                  '"$request" $status $body_bytes_sent '
+                                  '"$http_referer" "$http_user_agent"'
+                                  '$request_time $upstream_response_time $pipe';
+
+        # OR if you are optimizing for an aggregator like logentries which can do more with JSON
+        log_format timed_combined '$remote_addr - $remote_user [$time_local] '
+                                  '"$request" $status $body_bytes_sent '
+                                  '"$http_referer" "$http_user_agent" '
+                                  '{'
+                                  '"request_time": "$request_time",'
+                                  '"upstream_response_time": "$upstream_response_time",'
+                                  '"pipe": "$pipe"'
+                                  '}';
   ```
 1. Next, modify access_log directive to use the new format:
 
   ```
-  access_log /var/log/nginx/access.log timed_combined;
+        access_log /var/log/nginx/access.log timed_combined;
   ```
 1. For example, my finished one looks like:
 
   ```
-        # edited by Pulkit Singhal on Tue Sep 8th 2015
         log_format timed_combined '$remote_addr - $remote_user [$time_local] '
                                   '"$request" $status $body_bytes_sent '
                                   '"$http_referer" "$http_user_agent" '
-                                  '[$request_time] [$upstream_response_time] [$pipe]';
+                                  '{'
+                                  '"request_time": "$request_time",'
+                                  '"upstream_response_time": "$upstream_response_time",'
+                                  '"pipe": "$pipe"'
+                                  '}';
         #access_log /var/log/nginx/access.log;
         access_log /var/log/nginx/access.log timed_combined;
   ```
