@@ -9,6 +9,7 @@
     6  sudo apt-get install oracle-java7-installer
     7  java -version
     8  wget https://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-1.1.2.deb
+    8  sudo dpkg -i elasticsearch-1.7.2.deb
     9  vim /etc/elasticsearch/elasticsearch.yml
    10  sudo service elasticsearch restart
    11  curl -X GET 'http://localhost:9200'
