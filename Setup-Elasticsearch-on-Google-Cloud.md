@@ -42,8 +42,8 @@
 ## Add plugin
 
 * Default URLs after plugins are installed:
-  * https://myhost.com/_plugin/head/
-  * https://myhost.com/_plugin/marvel/sense/index.html
+  * myhost.com/_plugin/head/
+  * myhost.com/_plugin/marvel/sense/index.html
 
 ```
    36  cd /usr/share/elasticsearch
