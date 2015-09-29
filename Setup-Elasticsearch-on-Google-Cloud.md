@@ -173,7 +173,12 @@ Reference: https://www.digitalocean.com/community/tutorials/how-to-install-elast
   ```
   cd ~/
   wget https://download.elastic.co/kibana/kibana/kibana-4.1.2-linux-x64.tar.gz
+
   vi ./kibana-4.1.2-linux-x64/config/kibana.yml
+  # In the Kibana configuration file, find the line that specifies host,
+  # and replace the IP address ("0.0.0.0" by default) with "localhost":
+  # host: "localhost"
+
   mkdir -p /opt/kibana
   cp -R kibana-4.1.2-linux-x64/* /opt/kibana/
   ```
