@@ -10,7 +10,14 @@
     7  java -version
     8  wget https://download.elasticsearch.org/elasticsearch/elasticsearch/elasticsearch-1.1.2.deb
     8  sudo dpkg -i elasticsearch-1.7.2.deb
-    9  vim /etc/elasticsearch/elasticsearch.yml
+
+    9  vi /etc/elasticsearch/elasticsearch.yml
+       # You will want to restrict outside access to your Elasticsearch instance (port 9200),
+       # so outsiders can't read your data or shutdown your Elasticsearch cluster through the HTTP API.
+       # Find the line that specifies network.host, uncomment it, and replace its value with "localhost"
+       # so it looks like this:
+       network.host: localhost
+
    10  sudo service elasticsearch restart
    11  curl -X GET 'http://localhost:9200'
        {
