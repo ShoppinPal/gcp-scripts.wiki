@@ -181,6 +181,13 @@ Reference: https://www.digitalocean.com/community/tutorials/how-to-install-elast
 
   mkdir -p /opt/kibana
   cp -R kibana-4.1.2-linux-x64/* /opt/kibana/
+
+  cd /etc/init.d && sudo wget https://gist.githubusercontent.com/thisismitch/8b15ac909aed214ad04a/raw/bce61d85643c2dcdfbc2728c55a41dab444dca20/kibana4
+  chmod +x /etc/init.d/kibana4
+  update-rc.d kibana4 defaults 96 9
+  service kibana4 status
+  service kibana4 start
+  service kibana4 status
   ```
 2. Tweak the nginx proxy so that all requests from `/kibana` are served by the kibana server and not the original elasticsearch server:
   1. `vi /etc/nginx/sites-available/default`
