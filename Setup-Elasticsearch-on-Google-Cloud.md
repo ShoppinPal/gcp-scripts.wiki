@@ -215,3 +215,4 @@ Reference: https://www.digitalocean.com/community/tutorials/how-to-install-elast
      /etc/init.d/nginx configtest /etc/nginx/sites-available/default
      service nginx restart
      ```
+3. https://www.digitalocean.com/community/tutorials/how-to-install-elasticsearch-logstash-and-kibana-4-on-ubuntu-14-04#connect-to-kibana
