@@ -156,3 +156,15 @@ $ service elasticsearch restart
 ## Secure with nginx
 1. https://github.com/ShoppinPal/gcp-scripts/wiki/Setup%20Nginx%20on%20Google%20Cloud
 2. https://www.digitalocean.com/community/tutorials/how-to-set-up-http-authentication-with-nginx-on-ubuntu-12-10
+
+## Add Kibana
+
+Reference: https://www.digitalocean.com/community/tutorials/how-to-install-elasticsearch-logstash-and-kibana-4-on-ubuntu-14-04
+
+```
+cd ~/
+wget https://download.elastic.co/kibana/kibana/kibana-4.1.2-linux-x64.tar.gz
+vi ./kibana-4.1.2-linux-x64/config/kibana.yml
+mkdir -p /opt/kibana
+cp -R kibana-4.1.2-linux-x64/* /opt/kibana/
+```
