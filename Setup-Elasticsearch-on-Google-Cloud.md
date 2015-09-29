@@ -163,14 +163,13 @@ Reference: https://www.digitalocean.com/community/tutorials/how-to-install-elast
 
 1. Install Kibana
 
-```
-cd ~/
-wget https://download.elastic.co/kibana/kibana/kibana-4.1.2-linux-x64.tar.gz
-vi ./kibana-4.1.2-linux-x64/config/kibana.yml
-mkdir -p /opt/kibana
-cp -R kibana-4.1.2-linux-x64/* /opt/kibana/
-```
-
+  ```
+  cd ~/
+  wget https://download.elastic.co/kibana/kibana/kibana-4.1.2-linux-x64.tar.gz
+  vi ./kibana-4.1.2-linux-x64/config/kibana.yml
+  mkdir -p /opt/kibana
+  cp -R kibana-4.1.2-linux-x64/* /opt/kibana/
+  ```
 2. Tweak the nginx proxy so that all requests from `/kibana` are served by the kibana server and not the original elasticsearch server:
   1. `vi /etc/nginx/sites-available/default`
   2. Sample:
@@ -181,14 +180,16 @@ cp -R kibana-4.1.2-linux-x64/* /opt/kibana/
          proxy_pass          http://localhost:9200;
          ...
        }
-       location /kibana/ {
+
+       # `/kibana/` is used instead of `/kibana` to make this work
+       # so don't remove it willy-nilly
+       location /kibana/ { 
          ...
          proxy_pass          http://localhost:5601/;
          proxy_redirect      http://localhost:5601 https://YOUR_SUBDOMAIN.YOUR_DOMAIN.com/kibana;
          ...
        }
      ```
-
   3. test and reload
 
      ```
