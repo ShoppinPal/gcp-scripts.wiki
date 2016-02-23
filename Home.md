@@ -1,4 +1,4 @@
-# Shoppinpal GCP Srcipts
+# Shoppinpal GCP Scripts
 
 This document includes instruction to create a GCP Jenkins Instance from scratch, setting Jenkins and Node environment, creating Jenkins job and instructions for deploying node application locally and remote servers, configuring nginx for https forwarding, and create node application via image. 
 
