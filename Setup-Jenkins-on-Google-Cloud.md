@@ -27,19 +27,20 @@
   1. To see a list of all available zones:
 
     ```
-$ gcloud compute zones list
-NAME           REGION       STATUS NEXT_MAINTENANCE TURNDOWN_DATE
-asia-east1-b   asia-east1   UP
-asia-east1-c   asia-east1   UP
-asia-east1-a   asia-east1   UP
-europe-west1-d europe-west1 UP
-europe-west1-b europe-west1 UP
-europe-west1-c europe-west1 UP
-us-central1-a  us-central1  UP
-us-central1-b  us-central1  UP
-us-central1-c  us-central1  UP
-us-central1-f  us-central1  UP
-```
+    $ gcloud compute zones list
+    NAME           REGION       STATUS NEXT_MAINTENANCE TURNDOWN_DATE
+    asia-east1-b   asia-east1   UP
+    asia-east1-c   asia-east1   UP
+    asia-east1-a   asia-east1   UP
+    europe-west1-d europe-west1 UP
+    europe-west1-b europe-west1 UP
+    europe-west1-c europe-west1 UP
+    us-central1-a  us-central1  UP
+    us-central1-b  us-central1  UP
+    us-central1-c  us-central1  UP
+    us-central1-f  us-central1  UP
+    ```
+
 1. Create instance via following command 
 
     ```
