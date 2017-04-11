@@ -24,8 +24,7 @@
     export YOUR_PROJECT_ID=<fill it in>
     export YOUR_ZONE=<fill it in>
     ```
-  1. To see a list of all available zones:
-
+1. To see a list of all available zones:
     ```
     $ gcloud compute zones list
     NAME           REGION       STATUS NEXT_MAINTENANCE TURNDOWN_DATE
@@ -42,13 +41,12 @@
     ```
 
 1. Create instance via following command 
-
     ```
     gcloud compute instances create NAME <name> \
---image "ubuntu-1404-trusty-v20150316" \
---machine-type "n1-standard-1" \
---network "<fill it in>" \
---zone "<zone_id>"
+    --image "ubuntu-1404-trusty-v20150316" \
+    --machine-type "n1-standard-1" \
+    --network "<fill it in>" \
+    --zone "<zone_id>"
     ```
 It's ok to leave out the --network part, GCE will assign a "default" network which works fine. 
 
@@ -58,14 +56,12 @@ It's ok to leave out the --network part, GCE will assign a "default" network whi
 2. Set your default project, and then all your commands will run in context of that project, moving forward: `gcloud config set project $YOUR_PROJECT_ID`
 3. Use `ssh` to connect directly with the VM instance you created earlier: `gcloud compute ssh $INSTANCE_NAME --zone $YOUR_ZONE`
 4. You can get instance ip by following command
-   
-   ```
-gcloud compute instances list
-   ```
+    ```
+    gcloud compute instances list
+    ```
 
 ## Install Basic Packages
 1. On bare metal we will need some basic packages to start us off:
-
     ```
     sudo apt-get install curl 
     sudo apt-get install git
@@ -77,12 +73,11 @@ It only makes sense to do this if you will be moving the build bits around via g
 
 ## Setup Jenkins
 1. Install
-
     ```
-wget -q -O - http://pkg.jenkins-ci.org/debian/jenkins-ci.org.key | sudo apt-key add -
-sudo sh -c 'echo deb http://pkg.jenkins-ci.org/debian binary/ > /etc/apt/sources.list.d/jenkins.list'
-sudo apt-get update
-sudo apt-get install jenkins
+    wget -q -O - http://pkg.jenkins-ci.org/debian/jenkins-ci.org.key | sudo apt-key add -
+    sudo sh -c 'echo deb http://pkg.jenkins-ci.org/debian binary/ > /etc/apt/sources.list.d/jenkins.list'
+    sudo apt-get update
+    sudo apt-get install jenkins
     ```
 2. Check if 8080 is being used on your VM, if not there's no need to change the port. Otherwise change Port as follows: run `vim /etc/default/jenkins` and edit the file as follows (note: on some systems this file may be readonly and you may need to use sudo for the edit command):
 
@@ -140,12 +135,12 @@ sudo apt-get install jenkins
   * `sudo apt-get install nodejs`
 3. Install build-essential: `sudo apt-get install build-essential`
 4.  Confirm Installation
-
     ```
     # Confirm node and npm installations
     node -v
     npm -v
     ```
+
 5. Install `forever` module:
   * `npm install forever -g`
 
@@ -155,7 +150,6 @@ sudo apt-get install jenkins
 2. Install RVM:
   * `\curl -L https://get.rvm.io | bash -s stable`
 3. Add GPG signature:
-
     ```
     sudo gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
     \curl -L https://get.rvm.io | bash -s stable
@@ -175,46 +169,42 @@ sudo apt-get install jenkins
 
 # Save a Jenkins VM image
 1. Use this command to save image
-   ```
-gcloud compute images create jenkins --source-disk <instance-disk(here jenkins-image)> --source-disk-zone  <your-zone>
     ```
-
+    gcloud compute images create jenkins --source-disk <instance-disk(here jenkins-image)> --source-disk-zone  <your-zone>
+    ```
 
 # Load Jenkins Instance from Image
  
 1. Select recently saved image and use following command to create instance
-
     ```
     gcloud compute instances create NAME <name> --image "jenkins" --machine-type "n1-standard-1" --zone "<zone_id>"
     ```
+
 2. Configure ssl certificate following instructions [here](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Nginx-on-Google-Cloud#install-ssl-certificate)
 
 3. Restart nginx
-
     ```
-/etc/init.d/nginx restart
+    /etc/init.d/nginx restart
     ```
 
 4. Start Jenkins
     ```
-/etc/init.d/jenkins restart
+    /etc/init.d/jenkins restart
     ```
-
-
 
 # Save a Node VM image
 1. Use this command to save image
-   ```
-gcloud compute images create node --source-disk <instance-disk(here node-image)> --source-disk-zone  <your-zone>
+    ```
+    gcloud compute images create node --source-disk <instance-disk(here node-image)> --source-disk-zone  <your-zone>
     ``` 
 
 # Load a VM from image
  
 1. Select recently saved image and use following command to create instance
-
     ```
     gcloud compute instances create NAME <name> --image "node" --machine-type "n1-standard-1" --zone "<zone_id>"
     ```
+
 2. Configure ssl certificate following instructions [here](https://github.com/ShoppinPal/gcp-scripts/wiki/Setup-Nginx-on-Google-Cloud#install-ssl-certificate)
 
 3. Restart nginx
@@ -227,17 +217,19 @@ To create ssh keys for user root run follow these instructions
 
 1. Switch user root
     ```
-sudo su
+    sudo su
     ```
 
 2. Change ssh directory 
     ```
-cd ~/.ssh
+    cd ~/.ssh
     ```
+
 3. Generate ssh-key
     ```
-ssh-keygen -t rsa
+    ssh-keygen -t rsa
     ```
+
 4. Choose the default file name
 5. Do not set passphrase, leave it empty, because Jenkins cannot properly work with it, even when the correct passphrase is supplied to its configuration
 6. Add public key in authorized keys for your target servers where your jenkins machine will publish artifacts
