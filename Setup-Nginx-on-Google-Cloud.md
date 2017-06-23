@@ -5,12 +5,12 @@
 1. Update apt
 
     ```
-sudo apt-get update
+    sudo apt-get update
     ```
 1. Install nginx
 
     ```
-sudo apt-get install nginx
+    sudo apt-get install nginx
     ```
 
 ## Install SSL-Certificate 
@@ -22,29 +22,31 @@ sudo apt-get install nginx
   * Example:
 
     ```
-# on the SSH terminal for your gcloud machine 
-$ tree -L 1 /etc/ssl
-/etc/ssl
-├── certs
-├── openssl.cnf
-└── private
+    # on the SSH terminal for your gcloud machine 
+    $ tree -L 1 /etc/ssl
+    /etc/ssl
+    ├── certs
+    ├── openssl.cnf
+    └── private
 
-# on the SSH terminal for your local machine 
-$ gcloud compute instances list
-$ gcloud compute copy-files ~/Downloads/MY_DOMAIN.key root@INSTANCE_NAME:/home/myUsername --zone INSTANCE_ZONE
-$ gcloud compute copy-files ~/Downloads/MY_DOMAIN.pem root@INSTANCE_NAME:/home/myUsername --zone INSTANCE_ZONE
+    # on the SSH terminal for your local machine 
+    $ gcloud compute instances list
+    $ gcloud compute copy-files ~/Downloads/MY_DOMAIN.key root@INSTANCE_NAME:/home/myUsername --zone 
+    INSTANCE_ZONE
+    $ gcloud compute copy-files ~/Downloads/MY_DOMAIN.pem root@INSTANCE_NAME:/home/myUsername --zone 
+    INSTANCE_ZONE
 
-# on the SSH terminal for your gcloud machine 
-$ tree -L 1 /etc/ssl
-/etc/ssl
-├── certs
-├── openssl.cnf
-├── private
-├── MY_DOMAIN_COM.key
-└── MY_DOMAIN_COM.pem
-$ ls -alrt /etc/ssl/
--rw-r-----  1 root root  7539 MY_DOMAIN_COM.pem
--rw-r-----  1 root root  1675 MY_DOMAIN_COM.key
+    # on the SSH terminal for your gcloud machine 
+    $ tree -L 1 /etc/ssl
+    /etc/ssl
+    ├── certs
+    ├── openssl.cnf
+    ├── private
+    ├── MY_DOMAIN_COM.key
+    └── MY_DOMAIN_COM.pem
+    $ ls -alrt /etc/ssl/
+    -rw-r-----  1 root root  7539 MY_DOMAIN_COM.pem
+    -rw-r-----  1 root root  1675 MY_DOMAIN_COM.key
     ```
 
 1. Add a new virtual host or edit default
